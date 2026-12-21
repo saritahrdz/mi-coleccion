@@ -14,16 +14,35 @@
 <body>
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Mi Colección home"><span>Mi</span> Colección<span class="dot">.</span></a>
-    <p class="header-note">Sarita's personal archive<br><span>est. 2021 / 2026</span></p>
-    <button class="icon-button" id="addItemTop" type="button" aria-label="Add to collection" title="Add to collection">+</button>
+    <a class="wordmark" href="home.html?type=home#top" aria-label="Mi Colección home"><span>Mi</span><span>Colección</span><span class="dot">.</span></a>
+    <p class="header-note">Sarita's personal archive<br><span>est. 2021 / 2027</span></p>
+    <div class="header-actions">
+      <label class="search-field">
+        <span class="search-icon">/</span>
+        <span class="sr-only">Search collection</span>
+        <input id="searchInput" type="search" placeholder="Search the archive" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <button class="icon-button" id="addItemTop" type="button" aria-label="Add to collection" title="Add to collection">+</button>
+    </div>
   </header>
 
   <main id="top">
-    <section class="intro-band">
+    <section class="collection-toolbar" aria-label="Collection controls">
+      <nav class="tabs" aria-label="Collection pages">
+        <a class="tab" href="home.html?type=home" data-type="home">Top 4</a>
+        <a class="tab" href="home.html?type=vinyls" data-type="vinyls">Vinyls <span>00</span></a>
+        <a class="tab" href="home.html?type=cds" data-type="cds">CDs <span>00</span></a>
+        <a class="tab" href="home.html?type=movies" data-type="movies">Movies <span>00</span></a>
+        <a class="tab" href="home.html?type=showsAnime" data-type="showsAnime">Shows &amp; Anime <span>00</span></a>
+        <a class="tab" href="home.html?type=books" data-type="books">Books <span>00</span></a>
+      </nav>
+    </section>
+
+    <section class="intro-band" id="introBand">
       <div class="intro-copy">
         <p class="eyebrow">The physical things</p>
-        <h1>Tangible objects,<br><em>transcendent desires</em></h1>
+        <h1>tangible objects,<br><em>transcendent desires</em></h1>
         <p class="lede">A curated collection of records, cds, films and books that made it home *-*</p>
       </div>
       <div class="archive-mark" aria-hidden="true">
@@ -33,22 +52,12 @@
       </div>
     </section>
 
-    <section class="collection-toolbar" aria-label="Collection controls">
-      <div class="tabs" role="tablist" aria-label="Media type">
-          <button class="tab is-active" role="tab" aria-selected="true" aria-controls="collectionGrid" data-type="home">Top 4</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="collectionGrid" data-type="vinyls">Vinyls <span>06</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="collectionGrid" data-type="cds">CDs <span>04</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="collectionGrid" data-type="movies">Movies <span>05</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="collectionGrid" data-type="showsAnime">Shows &amp; Anime <span>00</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="collectionGrid" data-type="books">Books <span>00</span></button>
-      </div>
-      <label class="search-field">
-        <span class="search-icon">/</span>
-        <span class="sr-only">Search collection</span>
-        <input id="searchInput" type="search" placeholder="Search the archive" autocomplete="off">
-        <kbd>⌘ K</kbd>
-      </label>
-    </section>
+    <div class="heart-divider" id="heartDivider" aria-hidden="true">
+      <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+      <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+      <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+      <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+    </div>
 
     <section class="collection-section">
       <div class="section-heading">
