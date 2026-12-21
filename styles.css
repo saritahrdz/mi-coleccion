@@ -46,7 +46,7 @@ h1 em { color: var(--red); font-weight: 500; }
 .archive-line { width: 1px; height: 47px; background: var(--ink); }
 .heart-divider { display: grid; grid-template-columns: repeat(64, minmax(0, 1fr)); align-items: center; color: var(--red); }
 .heart-divider span { justify-self: center; font: 12px/1 'DM Mono', monospace; }
-.collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 13px 15px; border: 1px solid var(--line); background: var(--paper-dark); }
+.collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 0; border: 0; background: transparent; }
 .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; min-width: 0; padding: 4px; }
 .tab { display: inline-flex; align-items: center; justify-content: center; position: relative; min-width: 0; padding: 11px 8px; border: 0; background: transparent; color: var(--muted); font: 600 13px 'Space Grotesk', sans-serif; cursor: pointer; text-align: center; text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
 .tab::after { content: none; }
