@@ -113,7 +113,9 @@ async function loadRemoteCollection() {
     favorites[favoriteType].push({ id, type, order: top4_order, item });
   });
 }
-let activeType = 'home';
+const pageTypes = ['home', ...Object.keys(initialItems)];
+const requestedType = new URLSearchParams(window.location.search).get('type');
+let activeType = pageTypes.includes(requestedType) ? requestedType : 'home';
 let editingIndex = null;
 let editingType = null;
 let dialogMode = 'collection';
@@ -124,6 +126,16 @@ const emptyState = document.querySelector('#emptyState');
 const searchInput = document.querySelector('#searchInput');
 const form = document.querySelector('#addForm');
 const pageUpButton = document.querySelector('#pageUpButton');
+const introBand = document.querySelector('#introBand');
+const heartDivider = document.querySelector('#heartDivider');
+
+function updateIntroVisibility() {
+  const isHomePage = activeType === 'home';
+  introBand.hidden = !isHomePage;
+  heartDivider.hidden = !isHomePage;
+}
+
+updateIntroVisibility();
 
 function updatePageUpButton() {
   const isVisible = window.scrollY > 240;
@@ -215,10 +227,15 @@ function getExternalLink(value) {
 }
 
 function render() {
+  updateIntroVisibility();
   const query = searchInput.value.trim().toLowerCase();
   document.querySelectorAll('.tab').forEach((tab) => {
     const count = tab.querySelector('span');
     if (count) count.textContent = String(collection[tab.dataset.type].length).padStart(2, '0');
+    const selected = tab.dataset.type === activeType;
+    tab.classList.toggle('is-active', selected);
+    if (selected) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
   });
     if (activeType === 'home') {
     grid.classList.add('home-grid');
@@ -290,16 +307,22 @@ function render() {
   }
 
 function setType(type) {
+  if (!pageTypes.includes(type)) return;
   activeType = type;
+  window.history.pushState({ type }, '', `?type=${encodeURIComponent(type)}`);
   document.querySelectorAll('.tab').forEach((tab) => {
     const selected = tab.dataset.type === type;
     tab.classList.toggle('is-active', selected);
-    tab.setAttribute('aria-selected', selected);
+    if (selected) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
   });
   render();
 }
-
-document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => setType(tab.dataset.type)));
+window.addEventListener('popstate', () => {
+  const type = new URLSearchParams(window.location.search).get('type');
+  activeType = pageTypes.includes(type) ? type : 'home';
+  render();
+});
 searchInput.addEventListener('input', render);
 async function toggleFavorite(type, item, favoriteId = '') {
   const favoriteType = type === 'vinyls' || type === 'cds' ? 'albums' : type;
